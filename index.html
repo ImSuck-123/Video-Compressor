@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video Compressor</title>
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--fg:#171a21;--mute:#626a78;--line:#d8dce3;--acc:#2857d9}
+@media (prefers-color-scheme:dark){:root{--bg:#101218;--card:#191c24;--fg:#eef0f4;--mute:#9aa2b1;--line:#313643;--acc:#5c82f0}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}
+main{max-width:520px;margin:auto;padding:24px 16px}
+h1{margin:0;font-size:1.5rem}
+p{color:var(--mute);margin:4px 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px}
+#drop{display:block;text-align:center;border:2px dashed var(--line);padding:32px 16px;cursor:pointer;overflow-wrap:anywhere}
+#drop.over,#drop:focus-within{border-color:var(--acc)}
+#file{position:absolute;opacity:0;width:1px;height:1px}
+label.f{display:block;margin-bottom:12px}
+select,input[type=number]{display:block;width:100%;margin-top:4px;padding:10px;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px}
+button,a.btn{display:block;width:100%;padding:14px;margin-top:10px;border:0;border-radius:8px;background:var(--acc);color:#fff;font:600 1rem system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer}
+button.alt{background:transparent;color:var(--fg);border:1px solid var(--line)}
+button:disabled{opacity:.5;cursor:default}
+progress{width:100%;height:12px;accent-color:var(--acc)}
+video{width:100%;max-height:50vh;border-radius:8px;background:#000}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <h1>Video Compressor</h1>
+  <p>Runs on your device. Your video is never uploaded.</p>
+
+  <label class="card" id="drop">
+    <input type="file" id="file" accept="video/*,.mkv">
+    <span id="info">Tap to choose a video, or drop one here</span>
+  </label>
+
+  <div class="card">
+    <label class="f">Target size (MB)
+      <input type="number" id="size" min="0.5" step="0.5" value="10" inputmode="decimal">
+    </label>
+    <label class="f">Maximum resolution
+      <select id="res">
+        <option value="auto">Auto (fits the target)</option>
+        <option value="0">Keep original</option>
+        <option value="1080">1080p</option>
+        <option value="720">720p</option>
+        <option value="480">480p</option>
+        <option value="360">360p</option>
+      </select>
+    </label>
+    <label class="f">Frame rate
+      <select id="fps"><option value="0">Keep original</option><option value="30">30 fps max</option><option value="24">24 fps max</option></select>
+    </label>
+    <label><input type="checkbox" id="mute"> Remove audio</label>
+    <button id="go" disabled>Compress</button>
+  </div>
+
+  <div class="card" id="work" hidden>
+    <progress id="bar" max="1" value="0"></progress>
+    <div id="pct" aria-live="polite"></div>
+    <button class="alt" id="cancel">Cancel</button>
+  </div>
+
+  <div class="card" id="done" hidden>
+    <video id="preview" controls playsinline></video>
+    <p id="result"></p>
+    <a class="btn" id="save">Download</a>
+    <button class="alt" id="share" hidden>Share / save to phone</button>
+  </div>
+
+  <p id="error" role="alert"></p>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

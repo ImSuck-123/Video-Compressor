@@ -1,6 +1,6 @@
 # Video Compressor
 
-Compresses video to a target size in the browser, on PC and mobile. Nothing is uploaded.
+Compresses video to a target size in the browser (batch, trim, fast and best modes, works offline), on PC and mobile. Nothing is uploaded.
 
 ## Publish with GitHub Pages
 1. Create a repository and upload everything in this folder, keeping `vendor/` as a folder.
@@ -9,7 +9,6 @@ Compresses video to a target size in the browser, on PC and mobile. Nothing is u
 
 ## Run locally
 Opening `index.html` directly will not work. Run `python -m http.server` and open http://localhost:8000.
-https://imsuck-123.github.io/Video-Compressor/
 
 ## Notes
 - Needs a recent browser with WebCodecs.

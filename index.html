@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Video Compressor</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
 <style>
 :root{--bg:#f4f5f7;--card:#fff;--fg:#171a21;--mute:#626a78;--line:#d8dce3;--acc:#2857d9}
 @media (prefers-color-scheme:dark){:root{--bg:#101218;--card:#191c24;--fg:#eef0f4;--mute:#9aa2b1;--line:#313643;--acc:#5c82f0}}
@@ -23,6 +25,8 @@ button.alt{background:transparent;color:var(--fg);border:1px solid var(--line)}
 button:disabled{opacity:.5;cursor:default}
 progress{width:100%;height:12px;accent-color:var(--acc)}
 video{width:100%;max-height:50vh;border-radius:8px;background:#000}
+.row{display:flex;gap:8px;margin-bottom:12px}.row>*{flex:1;min-width:0;margin:0}
+#error{white-space:pre-line;overflow-wrap:anywhere}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -32,14 +36,19 @@ video{width:100%;max-height:50vh;border-radius:8px;background:#000}
   <p>Runs on your device. Your video is never uploaded.</p>
 
   <label class="card" id="drop">
-    <input type="file" id="file" accept="video/*,.mkv">
-    <span id="info">Tap to choose a video, or drop one here</span>
+    <input type="file" id="file" accept="video/*,.mkv" multiple>
+    <span id="info">Tap to choose videos, or drop them here</span>
   </label>
 
   <div class="card">
-    <label class="f">Target size (MB)
+    <label class="f">Target size per video (MB)
       <input type="number" id="size" min="0.5" step="0.5" value="10" inputmode="decimal">
     </label>
+    <div class="row"><button class="alt" data-mb="10">10 MB</button><button class="alt" data-mb="25">25 MB</button><button class="alt" data-mb="50">50 MB</button></div>
+    <label class="f">Mode
+      <select id="mode"><option value="fast">Fast (720p/30 fps limit)</option><option value="best">Best (keeps more detail, may take two passes)</option></select>
+    </label>
+    <div class="row" id="trim"><label class="f">Trim start (s)<input type="number" id="start" min="0" step="any" placeholder="0"></label><label class="f">Trim end (s)<input type="number" id="end" min="0" step="any" placeholder="end"></label></div>
     <label class="f">Maximum resolution
       <select id="res">
         <option value="auto">Auto (fits the target)</option>
@@ -59,16 +68,19 @@ video{width:100%;max-height:50vh;border-radius:8px;background:#000}
 
   <div class="card" id="work" hidden>
     <progress id="bar" max="1" value="0"></progress>
-    <div id="pct" aria-live="polite"></div>
+    <div id="status" aria-live="polite"></div>
     <button class="alt" id="cancel">Cancel</button>
   </div>
 
-  <div class="card" id="done" hidden>
-    <video id="preview" controls playsinline></video>
-    <p id="result"></p>
-    <a class="btn" id="save">Download</a>
-    <button class="alt" id="share" hidden>Share / save to phone</button>
-  </div>
+  <div id="results"></div>
+  <template id="row">
+    <div class="card">
+      <video controls playsinline preload="metadata"></video>
+      <p></p>
+      <a class="btn">Download</a>
+      <button class="alt" hidden>Share / save to phone</button>
+    </div>
+  </template>
 
   <p id="error" role="alert"></p>
 </main>

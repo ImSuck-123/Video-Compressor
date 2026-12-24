@@ -9,6 +9,7 @@ Compresses video to a target size in the browser, on PC and mobile. Nothing is u
 
 ## Run locally
 Opening `index.html` directly will not work. Run `python -m http.server` and open http://localhost:8000.
+https://imsuck-123.github.io/Video-Compressor/
 
 ## Notes
 - Needs a recent browser with WebCodecs.

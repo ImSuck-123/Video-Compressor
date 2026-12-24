@@ -15,3 +15,6 @@ Opening `index.html` directly will not work. Run `python -m http.server` and ope
 - Output is MP4 (H.264) where the browser supports it, otherwise WebM.
 - The result is held in memory, so very large videos may fail on phones.
 - Uses [Mediabunny](https://mediabunny.dev) (MPL-2.0, license in `vendor/`).
+
+## Website address
+https://imsuck-123.github.io/Video-Compressor/
